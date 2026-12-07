@@ -1,4 +1,4 @@
-FROM node:24-alpine AS builder
+FROM node:25-alpine AS builder
 WORKDIR /usr/src/app
 
 RUN apk add --no-cache openssl ca-certificates
@@ -14,7 +14,7 @@ RUN npm run build
 
 RUN npm prune --omit=dev --ignore-scripts
 
-FROM node:24-alpine
+FROM node:25-alpine
 WORKDIR /usr/src/app
 
 ENV NODE_ENV=production
